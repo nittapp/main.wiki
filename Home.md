@@ -5,6 +5,9 @@ Each request forwarded to the container with three headers:
 2. `X_NITT_APP_NAME` => string having the display name of the user.
 3. `X_NITT_APP_IS_ADMIN` => "true" or "false"
 
-For example, if the main backend receives a request like `GET /events`, it will pass it on to the "events" container, on the relevant port along with these three headers. The URL's path will not be changed, and therefore the container will handle the prefixes themselves (`/events` instead of `/` in the events service case, or `/notifications`).
+The main service listens on different ports - one for each microservice, and one for itself.
+The main service has the 'navboard' view, which has URLs for each service. The URLs will differ in the ports.
 
-Admin urls will have to be of this format: `/events/admin*` or `/notifications/admin*`. The * is there in order to support multiple admin views if required by the relevant app.
+Based on the port at which the request is incoming, the main service can proxy pass to the appropriate service.
+
+![Architecture](https://docs.google.com/drawings/d/e/2PACX-1vQFhfJQL8vxTCQmRpw_gZf_JgGlwzVfe9qY2QgKJn4q001KZv602z4MSIu4EvjA6ZU1LKKkgzvkgi2D/pub?w=960&h=720)
